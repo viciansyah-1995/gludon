@@ -14,6 +14,7 @@ Catatan:
 Script utama:
 - `create-plane-issue.js`
 - `update-plane-issue-status.js`
+- `list-plane-issues.js`
 
 Environment variables yang dipakai:
 - `PLANE_API_TOKEN` (wajib)
@@ -21,6 +22,8 @@ Environment variables yang dipakai:
 - `PLANE_WORKSPACE_SLUG` (default: `cabio-project`)
 - `PLANE_PROJECT_ID` (default: `1660825f-2d9a-45cf-884b-a21bce65acca`)
 - `PLANE_DEFAULT_STATE` (default: `To-do`)
+- `PLANE_STATE_FILTER` (opsional)
+- `PLANE_ISSUES_LIMIT` (default: `50`)
 
 ## Cara pakai
 
@@ -40,6 +43,19 @@ Contoh:
 
 ```powershell
 node .\update-plane-issue-status.js 8d3b9f1a-xxxx-xxxx-xxxx-xxxxxxxxxxxx "Review"
+```
+
+### 3) List issues
+
+```powershell
+node .\list-plane-issues.js
+```
+
+Filter per state:
+
+```powershell
+$env:PLANE_STATE_FILTER="Doing"
+node .\list-plane-issues.js
 ```
 
 ## Contoh payload
