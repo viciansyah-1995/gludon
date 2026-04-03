@@ -15,6 +15,7 @@ Script utama:
 - `create-plane-issue.js`
 - `update-plane-issue-status.js`
 - `list-plane-issues.js`
+- `add-plane-subtask.js`
 
 Environment variables yang dipakai:
 - `PLANE_API_TOKEN` (wajib)
@@ -56,6 +57,12 @@ Filter per state:
 ```powershell
 $env:PLANE_STATE_FILTER="Doing"
 node .\list-plane-issues.js
+```
+
+### 4) Add subtask ke issue existing
+
+```powershell
+node .\add-plane-subtask.js <issueId> "1. [Marketing] : Kumpulkan pain points proses kerja marketing saat ini"
 ```
 
 ## Contoh payload
