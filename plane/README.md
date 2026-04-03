@@ -13,6 +13,7 @@ Catatan:
 
 Script utama:
 - `create-plane-issue.js`
+- `update-plane-issue-status.js`
 
 Environment variables yang dipakai:
 - `PLANE_API_TOKEN` (wajib)
@@ -23,12 +24,22 @@ Environment variables yang dipakai:
 
 ## Cara pakai
 
-1. Set environment variable token
-2. Siapkan file payload JSON
-3. Jalankan:
+### 1) Create issue baru
 
 ```powershell
 node .\create-plane-issue.js .\marketing-task.json
+```
+
+### 2) Update status issue
+
+```powershell
+node .\update-plane-issue-status.js <issueId> "Doing"
+```
+
+Contoh:
+
+```powershell
+node .\update-plane-issue-status.js 8d3b9f1a-xxxx-xxxx-xxxx-xxxxxxxxxxxx "Review"
 ```
 
 ## Contoh payload
@@ -48,3 +59,14 @@ Format payload:
   ]
 }
 ```
+
+## Status convention
+
+Gunakan nama state Plane yang cocok dengan flow topic ini:
+- `Backlog`
+- `To-do`
+- `Doing`
+- `Review`
+- `Done`
+
+Kalau nama state di Plane berbeda, script akan fail dan menampilkan daftar state yang tersedia.
