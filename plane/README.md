@@ -1,0 +1,50 @@
+# Plane Integration Workspace
+
+Folder kerja lokal untuk integrasi Plane.
+
+Target project URL:
+- https://app.plane.so/cabio-project
+
+Catatan:
+- Jangan commit token mentah ke repo publik.
+- Simpan credential di file lokal non-public atau environment variable.
+
+## Local API Flow
+
+Script utama:
+- `create-plane-issue.js`
+
+Environment variables yang dipakai:
+- `PLANE_API_TOKEN` (wajib)
+- `PLANE_API_BASE_URL` (default: `https://api.plane.so`)
+- `PLANE_WORKSPACE_SLUG` (default: `cabio-project`)
+- `PLANE_PROJECT_ID` (default: `1660825f-2d9a-45cf-884b-a21bce65acca`)
+- `PLANE_DEFAULT_STATE` (default: `To-do`)
+
+## Cara pakai
+
+1. Set environment variable token
+2. Siapkan file payload JSON
+3. Jalankan:
+
+```powershell
+node .\create-plane-issue.js .\marketing-task.json
+```
+
+## Contoh payload
+
+Lihat file:
+- `marketing-task.json`
+
+Format payload:
+
+```json
+{
+  "title": "[Marketing] - Assessment kebutuhan tim marketing dan breakdown implementasi",
+  "state": "To-do",
+  "description_html": "<p>Deskripsi task</p>",
+  "subtasks": [
+    "1. [Marketing] : Sub task pertama"
+  ]
+}
+```
