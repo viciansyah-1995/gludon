@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Flimgroup Project Dashboard - Q1 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); min-height: 100vh; padding: 20px; color: #fff; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 5px; font-size: 1.8rem; background: linear-gradient(90deg, #00d9ff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .subtitle { text-align: center; color: #888; margin-bottom: 25px; font-size: 0.9rem; }
+        
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s; }
+        .stat-card:hover { transform: translateY(-3px); }
+        .stat-card.open { border-top: 4px solid #3498db; }
+        .stat-card.doing { border-top: 4px solid #f39c12; }
+        .stat-card.review { border-top: 4px solid #9b59b6; }
+        .stat-card.completed { border-top: 4px solid #2ecc71; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; }
+        .stat-card.open .stat-number { color: #3498db; }
+        .stat-card.doing .stat-number { color: #f39c12; }
+        .stat-card.review .stat-number { color: #9b59b6; }
+        .stat-card.completed .stat-number { color: #2ecc71; }
+        .stat-label { color: #aaa; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Progress bar */
+        .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 12px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 3px; transition: width 0.5s; }
+        
+        /* Table Styles */
+        .table-container { background: rgba(255,255,255,0.03); border-radius: 12px; overflow: hidden; margin-bottom: 20px; }
+        .table-header { background: rgba(0,217,255,0.1); padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .table-title { font-size: 1.1rem; font-weight: 600; color: #00d9ff; }
+        .task-count { background: rgba(0,255,136,0.2); color: #00ff88; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { background: rgba(255,255,255,0.05); padding: 12px 15px; text-align: left; font-size: 0.75rem; text-transform: uppercase; color: #888; letter-spacing: 0.5px; }
+        td { padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+        
+        .task-name { max-width: 350px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 600; }
+        .badge-open { background: rgba(52,152,219,0.2); color: #3498db; }
+        .badge-doing { background: rgba(243,156,18,0.2); color: #f39c12; }
+        .badge-completed { background: rgba(46,204,113,0.2); color: #2ecc71; }
+        .badge-review { background: rgba(155,89,182,0.2); color: #9b59b6; }
+        
+        .subtask-list { margin: 8px 0 8px 20px; padding-left: 15px; border-left: 2px solid rgba(0,217,255,0.3); }
+        .subtask-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 0.8rem; color: #ccc; }
+        .subtask-item .check { width: 14px; height: 14px; border-radius: 3px; }
+        .subtask-item .check.done { background: #2ecc71; }
+        .subtask-item .check.pending { background: transparent; border: 1px solid #666; }
+        
+        .expand-btn { background: none; border: none; color: #00d9ff; cursor: pointer; font-size: 0.8rem; }
+        .expand-btn:hover { text-decoration: underline; }
+        
+        /* Footer */
+        .total-tasks { text-align: center; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 10px; }
+        .total-tasks span { color: #00d9ff; font-weight: bold; }
+        
+        /* Subtask summary */
+        .subtask-summary { display: flex; gap: 15px; font-size: 0.75rem; }
+        .subtask-done { color: #2ecc71; }
+        .subtask-pending { color: #f39c12; }
+        
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .task-name { max-width: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 IT Flimgroup Project Dashboard</h1>
+        <p class="subtitle">Task & Subtask Overview | January - March 2026</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card open">
+                <div class="stat-number">16</div>
+                <div class="stat-label">🔵 Open Tasks</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 40%; background: #3498db;"></div></div>
+            </div>
+            <div class="stat-card doing">
+                <div class="stat-number">1</div>
+                <div class="stat-label">🟡 Doing Tasks</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 2.5%; background: #f39c12;"></div></div>
+            </div>
+            <div class="stat-card review">
+                <div class="stat-number">0</div>
+                <div class="stat-label">🟣 Review Tasks</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 0%; background: #9b59b6;"></div></div>
+            </div>
+            <div class="stat-card completed">
+                <div class="stat-number">23</div>
+                <div class="stat-label">🟢 Completed Tasks</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 57.5%; background: #2ecc71;"></div></div>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <div class="table-header">
+                <span class="table-title">📋 Task Details (Q1 2026)</span>
+                <span class="task-count">40 Tasks • 228 Subtasks</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Name</th>
+                        <th>Assignee</th>
+                        <th>Status</th>
+                        <th>Subtasks</th>
+                        <th>Due Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="task-name">(ORCA) - Stock Tracking Dashboard</td>
+                        <td>Riza Masykur</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/0</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(ORCA) - Download Child Barcodes - Export Feature</td>
+                        <td>Riza Masykur</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/0</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(My Flimty) - Pembuatan API List Saldo Point</td>
+                        <td>-</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/6</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(Mobile App Orca) - Feedback Orca Mobile dari AOBI 26 Januari 2026</td>
+                        <td>-</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/0</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[FIS for Stock Count] - Enhancement Penambahan</td>
+                        <td>-</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/0</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(ORCA) Update WS & Hologram Downloads (Realtime Monitor)</td>
+                        <td>Riza Masykur</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/0</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(ORCA) - Ensure Outbound Scan Parent Barcode</td>
+                        <td>Riza Masykur</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/0</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(ORCA) - Notify Stale Inbound Shipments</td>
+                        <td>Riza Masykur</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/0</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(ORCA) Validate /orca/auth/me after fn_privileges fix</td>
+                        <td>Riza Masykur</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">0/0</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">Bug & Enhancement Tracking - April 2026</td>
+                        <td>Nadya Rahma Lestanti</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/6</span></td>
+                        <td>2026-04-30</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">Bug & Enhancement Tracking - Maret 2026</td>
+                        <td>Nadya Rahma Lestanti</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">20/20</span></td>
+                        <td>2026-03-31</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">Bug & Enhancement Tracking - Februari 2026</td>
+                        <td>Vidi Viciansyah</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">47/47</span></td>
+                        <td>2026-02-28</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(Devportal Myflimty) - Feedback Testing List Pembayaran</td>
+                        <td>Yudi candra</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/5</span></td>
+                        <td>2026-03-30</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(Myflimty) - Feedback Testing dev.myflimty.com Phase #1</td>
+                        <td>Vidi Viciansyah</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">43/44</span></td>
+                        <td>2026-01-09</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(Myflimty Mobile) - Feedback Testing Fungsionalitas</td>
+                        <td>Dany Arkham</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">28/29</span></td>
+                        <td>2026-03-25</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[Devportal MyFLimty] - Enhancement Fitur Penyesuaian Stock Devportal</td>
+                        <td>henny.aimigroup@gmail.com</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">13/13</span></td>
+                        <td>2026-03-25</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[TOOLS KOL] - Portal Get data Affiliate Tiktok</td>
+                        <td>Vidi Viciansyah</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">11/13</span></td>
+                        <td>2026-03-25</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[FIS: Stock Count] - Enhancement function reporting</td>
+                        <td>Zulfikar Iskandar</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">4/5</span></td>
+                        <td>2026-02-20</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFlimty) - Pembuatan API MyFlimty Point Mode</td>
+                        <td>Yudi candra</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">4/5</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[MyFlimty Mobile] - Integration Video Resep API</td>
+                        <td>Dany Arkham</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/5</span></td>
+                        <td>2026-03-27</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[MyFlimty Mobile] - Integration Webinar API</td>
+                        <td>Dany Arkham</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/8</span></td>
+                        <td>2026-03-31</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[MyFlimty Mobile] - Integration MealPlan API Flimtrack Mobile</td>
+                        <td>Dany Arkham</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td class="subtask-summary"><span class="subtask-pending">0/7</span></td>
+                        <td>2026-03-31</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(Flimtrack)- Feedback testing Leaderboard Management</td>
+                        <td>henny.aimigroup@gmail.com</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">13/13</span></td>
+                        <td>2026-03-25</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(Flimtrack)- Feedback testing VIP Flimtrack</td>
+                        <td>Vidi Viciansyah</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">23/23</span></td>
+                        <td>2026-03-05</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[FIS] - Feedback Testing Modul Sales Return Import FebruarI 2026</td>
+                        <td>Zulfikar Iskandar</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">13/13</span></td>
+                        <td>2026-02-20</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(Myflimty) - Feedback Testing devportal.myflimty.com</td>
+                        <td>Yudi candra</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">54/54</span></td>
+                        <td>2026-03-04</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(Flimtrack) - Leaderboard Management Content</td>
+                        <td>henny.aimigroup@gmail.com</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">9/10</span></td>
+                        <td>2026-03-10</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[Flimtrack] - Enhancement Simplify VIP & Challenge Upload Flow</td>
+                        <td>Vidi Viciansyah</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">81/81</span></td>
+                        <td>2026-02-24</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[MyFlimty] : Enhancement Penambahan Master Varian dan Master Packaging</td>
+                        <td>Yudi candra</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">4/4</span></td>
+                        <td>2026-02-26</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">[MyFlimty] - Penjahitan FAQ pada menu Portal Admin</td>
+                        <td>henny.aimigroup@gmail.com</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">7/7</span></td>
+                        <td>2026-02-19</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(FIS) - Pembuatan Sales Return Penerimaan Produk & Verifikasi Dokumen</td>
+                        <td>Zulfikar Iskandar</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">4/4</span></td>
+                        <td>2026-02-04</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFlimty) - Pembuatan API List FAQ</td>
+                        <td>henny.aimigroup@gmail.com</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">7/7</span></td>
+                        <td>2026-02-14</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFlimty) - Pembuatan API Pengisian Stock</td>
+                        <td>Yudi candra</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">7/7</span></td>
+                        <td>2026-02-13</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFlimty) - API Sign in with Google (SSO)</td>
+                        <td>Yudi candra</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">7/7</span></td>
+                        <td>2026-02-13</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFlimty) - Pembuatan API My Flimty for Flimtrack Mode</td>
+                        <td>henny.aimigroup@gmail.com</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">3/3</span></td>
+                        <td>2026-02-09</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFlimty) - Penjahitan Admin Portal Modul List Pengiriman</td>
+                        <td>Yudi candra</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">5/5</span></td>
+                        <td>2026-01-26</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFlimty) - Penjahitan Admin Portal Modul List Pembayaran</td>
+                        <td>Yudi candra</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">4/4</span></td>
+                        <td>2026-01-28</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFLimty) - Slicing UI Modul Konten (Video Resep, Webinar, Cerita Sukses)</td>
+                        <td>Dany Arkham</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">7/7</span></td>
+                        <td>2026-01-30</td>
+                    </tr>
+                    <tr>
+                        <td class="task-name">(MyFlimty) - Update Mobile FE UI Existing FlimApp → MyFlimty</td>
+                        <td>Vidi Viciansyah</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="subtask-summary"><span class="subtask-done">5/5</span></td>
+                        <td>2026-01-16</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="total-tasks">
+            📈 <strong>Summary Q1 2026:</strong> 40 Tasks • 228 Subtasks (170 Done • 58 Pending)
+        </div>
+    </div>
+</body>
+</html>
