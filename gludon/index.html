@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gludon - Minuman Segar & Bergizi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', system-ui, sans-serif; background: #fff; color: #1a1a1a; line-height: 1.6; }
+    
+    /* Header */
+    .header { position: fixed; top: 0; left: 0; right: 0; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.08); z-index: 1000; padding: 16px 0; }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 24px; font-weight: 700; color: #22c55e; }
+    .logo span { color: #1a1a1a; }
+    .nav { display: flex; gap: 32px; }
+    .nav a { text-decoration: none; color: #1a1a1a; font-weight: 500; font-size: 14px; }
+    .btn { padding: 12px 24px; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; }
+    .btn-primary { background: #22c55e; color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid #22c55e; color: #22c55e; }
+    
+    /* Hero */
+    .hero { padding: 140px 24px 80px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); text-align: center; }
+    .hero-inner { max-width: 800px; margin: 0 auto; }
+    .hero h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 24px; color: #1a1a1a; }
+    .hero h1 span { color: #22c55e; }
+    .hero p { font-size: 20px; color: #666; margin-bottom: 32px; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; }
+    .hero-image { margin-top: 48px; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .hero-image img { width: 100%; height: auto; display: block; }
+    
+    /* Features */
+    .features { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+    .features h2 { font-size: 36px; font-weight: 700; text-align: center; margin-bottom: 48px; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .feature-card { padding: 32px; border-radius: 16px; background: #f9fafb; text-align: center; }
+    .feature-icon { width: 64px; height: 64px; background: #dcfce7; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 28px; }
+    .feature-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: #666; }
+    
+    /* Product Showase */
+    .products { padding: 80px 24px; background: #f9fafb; }
+    .products-inner { max-width: 1200px; margin: 0 auto; }
+    .products h2 { font-size: 36px; font-weight: 700; text-align: center; margin-bottom: 48px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .product-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s; }
+    .product-card:hover { transform: translateY(-8px); }
+    .product-img { height: 200px; background: linear-gradient(135deg, #22c55e, #16a34a); display: flex; align-items: center; justify-content: center; }
+    .product-img span { font-size: 64px; }
+    .product-info { padding: 20px; }
+    .product-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .product-price { font-size: 18px; font-weight: 700; color: #22c55e; }
+    
+    /* CTA */
+    .cta { padding: 80px 24px; text-align: center; background: #1a1a1a; color: #fff; }
+    .cta-inner { max-width: 600px; margin: 0 auto; }
+    .cta h2 { font-size: 40px; font-weight: 700; margin-bottom: 16px; }
+    .cta p { font-size: 18px; color: #999; margin-bottom: 32px; }
+    
+    /* Footer */
+    .footer { padding: 40px 24px; background: #f9fafb; text-align: center; font-size: 14px; color: #666; }
+    
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">Glud<span>on</span></div>
+      <nav class="nav">
+        <a href="#features">Keunggulan</a>
+        <a href="#products">Produk</a>
+        <a href="#about">Tentang</a>
+      </nav>
+      <button class="btn btn-primary">Pesan Sekarang</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Minuman Segar &<br><span>Bergizi Setiap Hari</span></h1>
+      <p>Gludon adalah minuman sehat enriched dengan vitamin dan mineral untuk mendukung gaya hidup aktif Anda.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary">Beli Sekarang</button>
+        <button class="btn btn-outline">Pelajari Lebih Lanjut</button>
+      </div>
+      <div class="hero-image">
+        <div style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); height: 350px; display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 120px;">🧃</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>Mengapa Memilih Gludon?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💪</div>
+        <h3>Kaya Vitamin</h3>
+        <p>Diformulasikan dengan vitamin A, C, D dan mineral penting untuk daya tahan tubuh.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Alami & Sehat</h3>
+        <p>Bahan-bahan alami tanpa pengawet dan pewarna sintetis.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Energi Instan</h3>
+        <p>Memberikan energi cepat tanpa efek samping.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Rasa Lezat</h3>
+        <p>Rasa buah alami yang menyegarkan dan tidak berlebihan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>Practical</h3>
+        <p>Kemasan praktis untuk dibawa ke mana saja.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>BPOM Approved</h3>
+        <p>Terverifikasi aman oleh BPOM RI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="products-inner">
+      <h2>Varian Produk</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img"><span>🍊</span></div>
+          <div class="product-info">
+            <div class="product-name">Gludon Orange</div>
+            <div class="product-price">Rp 15.000</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img"><span>🍎</span></div>
+          <div class="product-info">
+            <div class="product-name">Gludon Apple</div>
+            <div class="product-price">Rp 15.000</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img"><span>🍇</span></div>
+          <div class="product-info">
+            <div class="product-name">Gludon Grape</div>
+            <div class="product-price">Rp 15.000</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img"><span>🥭</span></div>
+          <div class="product-info">
+            <div class="product-name">Gludon Mango</div>
+            <div class="product-price">Rp 15.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="about">
+    <div class="cta-inner">
+      <h2>Siap尝 Hidup Lebih Sehat?</h2>
+      <p>Pesan Gludon sekarang dan nikmati manfaat dari minuman sehat enriched!</p>
+      <button class="btn btn-primary" style="background: #22c55e;">Pesan Sekarang</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Gludon by Flimty. All rights reserved.</p>
+  </footer>
+</body>
+</html>
